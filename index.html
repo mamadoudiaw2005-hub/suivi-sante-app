@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Suivi Santé - Tableau de bord de suivi sportif et nutritionnel.">
+    <title>Suivi Santé | Smay Performance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main id="app-container">
+        
+        <!-- VUE INITIALE (FORMULAIRE COMPLET) -->
+        <section id="form-view" class="view active">
+            <div class="card">
+                <h2>Votre Profil</h2>
+                <p class="subtitle">Première configuration de votre profil.</p>
+                <form id="data-form">
+                    <div class="form-group">
+                        <label for="nom">Votre Prénom</label>
+                        <input type="text" id="nom" name="nom" required placeholder="Ex: Etienne">
+                    </div>
+                    <div class="form-group">
+                        <label for="taille">Taille (cm)</label>
+                        <input type="number" id="taille" name="taille" required placeholder="Ex: 180">
+                    </div>
+                    <div class="form-group">
+                        <label for="poids">Poids initial (kg)</label>
+                        <input type="number" id="poids" name="poids" required step="0.1" placeholder="Ex: 70.0">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Commencer mon suivi</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VUE DASHBOARD -->
+        <section id="dashboard-view" class="view hidden">
+            <header class="dashboard-header">
+                <span class="app-subtitle">SUIVI SANTÉ</span>
+                <div class="header-top">
+                    <h1 id="user-greeting">Bonjour</h1>
+                    <button class="settings-btn">⚙️</button>
+                </div>
+            </header>
+
+            <div class="kpi-grid">
+                <div class="kpi-card highlight-card">
+                    <span class="kpi-label">POIDS ACTUEL</span>
+                    <div class="kpi-value"><span id="current-weight">--</span> <span class="unit">kg</span></div>
+                    <div id="weight-diff" class="kpi-diff">--</div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">IMC</span>
+                    <div class="kpi-value"><span id="current-imc">--</span></div>
+                    <div id="imc-status" class="imc-badge">--</div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Évolution</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="weightChart"></canvas>
+            </div>
+
+            <div class="section-title">
+                <h2>Historique</h2>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- Généré en JS -->
+            </div>
+
+            <!-- Bouton Flottant (FAB) -->
+            <button class="fab" id="add-weight-btn" onclick="openAddWeightModal()">+</button>
+        </section>
+
+        <!-- MODAL AJOUT POIDS -->
+        <div id="add-weight-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Nouvelle pesée</h3>
+                <input type="number" id="new-weight-input" step="0.1" placeholder="Poids en kg (ex: 69.5)">
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeAddWeightModal()">Annuler</button>
+                    <button class="btn-primary" onclick="saveNewWeight()">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
